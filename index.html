@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafei</title>
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">Cafei</h1>
+    <p class="tagline">Play cool games!</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="games">Games</button>
+    <button class="tab" data-tab="coming-soon">Coming Soon</button>
+  </nav>
+
+  <main class="content">
+    <section class="tab-panel active" id="tab-games">
+      <div class="game-grid">
+
+        <a href="games/flappy-fish/index.html" class="game-card">
+          <div class="game-thumb" style="--bg1: #0e8aaa; --bg2: #0a3d6b;">
+            <canvas class="mini-fish" width="120" height="90"></canvas>
+          </div>
+          <div class="game-info">
+            <h2 class="game-title">Flappy Fish</h2>
+            <p class="game-desc">Swim through 100 obstacles. Survive... or get served.</p>
+            <div class="game-tags">
+              <span class="tag">Arcade</span>
+              <span class="tag">1 Player</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-coming-soon">
+      <div class="empty-state">
+        <div class="empty-icon">🎮</div>
+        <h2>More games coming soon!</h2>
+        <p>Stay tuned for new adventures.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Cafei &copy; 2026</p>
+  </footer>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Draw mini fish on thumbnails
+    document.querySelectorAll('.mini-fish').forEach(c => {
+      const ctx = c.getContext('2d');
+      const cx = 60, cy = 45;
+      // Body
+      ctx.fillStyle = '#ff8c42';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 18, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Tail
+      ctx.fillStyle = '#e06820';
+      ctx.beginPath();
+      ctx.moveTo(cx - 18, cy);
+      ctx.lineTo(cx - 30, cy - 10);
+      ctx.lineTo(cx - 30, cy + 10);
+      ctx.closePath();
+      ctx.fill();
+      // Eye
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(cx + 8, cy - 3, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#222';
+      ctx.beginPath();
+      ctx.arc(cx + 9.5, cy - 3, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      // Fin
+      ctx.fillStyle = '#e06820';
+      ctx.beginPath();
+      ctx.moveTo(cx - 4, cy - 12);
+      ctx.lineTo(cx + 6, cy - 20);
+      ctx.lineTo(cx + 10, cy - 12);
+      ctx.closePath();
+      ctx.fill();
+      // Bubbles
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+      ctx.lineWidth = 1;
+      [{ x: cx + 28, y: cy - 8, r: 4 }, { x: cx + 35, y: cy - 15, r: 3 }, { x: cx + 32, y: cy - 3, r: 2 }].forEach(b => {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+    });
+  </script>
+</body>
+</html>

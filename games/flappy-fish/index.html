@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Flappy Fish - Cafei</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .home-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .home-btn:hover { background: rgba(192,132,252,0.5); }
+  </style>
+</head>
+<body>
+  <a href="../../index.html" class="home-btn" title="Back to Cafei">&#8592;</a>
+  <canvas id="game"></canvas>
+  <script src="game.js"></script>
+</body>
+</html>
